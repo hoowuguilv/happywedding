@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>点击图片</title>
+
+  <!-- 让手机显示正常 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 微信链接预览用（非常重要） -->
+  <meta property="og:title" content="点我看看">
+  <meta property="og:image" content="img1.jpg">
+  <meta property="og:description" content="点击图片会发生变化">
+
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+    }
+    img {
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<script>
+  const pwd = prompt("请输入口令");
+  if (pwd !== "0124") {
+    document.body.innerHTML = "<h1>Access Denied</h1>";
+  }
+</script>
+
+
+  <img id="mainImg" src="img1.jpg">
+
+  <script>
+    const img = document.getElementById("mainImg");
+    let isFirst = true;
+
+    img.addEventListener("click", () => {
+      if (isFirst) {
+        img.src = "img2.jpg";
+      } else {
+        img.src = "img1.jpg";
+      }
+      isFirst = !isFirst;
+    });
+  </script>
+</body>
+</html>
